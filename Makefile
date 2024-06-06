@@ -16,8 +16,8 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/nbrstr.c \
 		lib/my/print_arg.c \
 		lib/my/my_putstr.c \
-		lib/my/my_atoi.c \
-		requirement.c
+		lib/my/initialize_list.c \
+		lib/my/my_atoi.c
 
 SRC_MYLS	=	main.c
 

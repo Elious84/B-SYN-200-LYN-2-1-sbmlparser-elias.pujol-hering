@@ -21,10 +21,40 @@
     #define MY_H_
     #define _POSIX_X_SOURCE 199309L
 
+typedef struct list {
+    int compartment;
+    int id_compartment;
+    int name_compartment;
+
+    int species;
+    int compartment_species;
+    int id_species;
+    int name_species;
+
+    int model;
+    int id_model;
+    int name_model;
+
+    int reaction;
+    int id_reaction;
+    int name_reaction;
+    int reversible_reaction;
+
+    int speciesReference;
+    int species_speciesReference;
+    int stoichiometry;
+
+    int sbml;
+    int level;
+    int version;
+    int xmlns;
+    struct list *next;
+} list_t;
+
 typedef struct arg {
-    int b;
-    int x;
-    int y;
+    int fd;
+    int size;
+    char *buff;
 } arg_t;
 
 void print_arg(char **arg);
@@ -40,7 +70,7 @@ void nbrstr(int nombre, char *chaine);
 int my_putstr(char const *str);
 void my_strclean(char *src);
 int my_strlen(char const *str);
-char **my_str_to_word_array_synthesis(char const *str);
+void initialize_bloc(list_t *list);
 
 
 #endif /* !MY_H_ */

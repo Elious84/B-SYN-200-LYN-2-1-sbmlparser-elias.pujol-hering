@@ -5,7 +5,22 @@
 ** main
 */
 
+#include "include/my.h"
 #include <stdio.h>
+
+int openfile(int ac, char **av, arg_t *arg)
+{
+    struct stat status;
+
+    stat(av[1], &status);
+    arg->size = status.st_size;
+    arg->fd = open(av[1], O_RDONLY);
+    arg->buff = (char *)malloc((arg->size + 1) * sizeof(char));
+    read(arg->fd, arg->buff, arg->size);
+    my_strclean(arg->buff);
+    close(arg->fd);
+    return 0;
+}
 
 void print_h(int ac, char **av)
 {
@@ -25,12 +40,18 @@ void print_h(int ac, char **av)
 
 int main(int ac, char **av)
 {
-    if (ac <= 2) {
+    arg_t *arg = malloc(sizeof(arg_t));
+    list_t *list = malloc(sizeof(list_t));
+
+    if (ac == 1)
+        return 84;
+    if (ac == 2) {
         if (av[1][0] == '-' && av[1][1] == 'h') {
             print_h(ac, av);
+        } else {
+            openfile(ac, av, arg);
+            initialize_bloc(list);
         }
-    } else {
-        printf("hffhf");
     }
     return 0;
 }

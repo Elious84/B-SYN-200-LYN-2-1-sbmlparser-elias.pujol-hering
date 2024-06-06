@@ -9,48 +9,69 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "include/my.h"
+#include <string.h>
 
 int charact(char letter)
 {
-    if (letter == ' ') {
+    if (!((letter >= 48 && letter <= 57)
+        || (letter >= 65 && letter <= 90)
+        || (letter >= 97 && letter <= 122))) {
         return 1;
     } else {
         return 0;
     }
 }
 
-void condition(char const *str, char **words, int b, int x)
+static void allocate_word(int *char_index,
+    int word_index, char **words, char const *str)
 {
-    int y = 0;
-
-    words[y] = malloc(sizeof(char) * (strlen(str) + 1));
-    while (str[b] != '\0') {
-        if (charact(str[b]) == 1) {
-            words[y][x] = '\0';
-            y++;
-            words[y] = malloc(sizeof(char) * (strlen(str) + 1));
-            b++;
-            x = 0;
-        }
-        if (charact(str[b]) == 0) {
-            words[y][x] = str[b];
-            x++;
-            b++;
-        }
+    if (*char_index == 0) {
+        words[word_index] = malloc(sizeof(char) * (strlen(str) + 1));
     }
-    words[y][x] = '\0';
-    y++;
-    words[y] = NULL;
+}
+
+static void end_word(int *char_index, int *word_index, char **words)
+{
+    if (*char_index > 0) {
+        words[*word_index][*char_index] = '\0';
+        (*word_index)++;
+        *char_index = 0;
+    }
+}
+
+void finalize_words(int char_index, int word_index, char **words)
+{
+    if (char_index > 0) {
+        words[word_index][char_index] = '\0';
+        word_index++;
+    }
+    words[word_index] = NULL;
+}
+
+void split_into_words(char const *str, char **words)
+{
+    int word_index = 0;
+    int char_index = 0;
+    int start = 0;
+
+    while (str[start] != '\0') {
+        if (charact(str[start]) == 1) {
+            end_word(&char_index, &word_index, words);
+        } else {
+            allocate_word(&char_index, word_index, words, str);
+            words[word_index][char_index] = str[start];
+            char_index++;
+        }
+        start++;
+    }
+    finalize_words(char_index, word_index, words);
 }
 
 char **my_str_to_word_array_synthesis(char const *str)
 {
-    int word_count = my_strlen(str);
-    char **words = malloc(sizeof(char *) * (word_count));
-    int b = 0;
-    int x = 0;
+    int word_count = strlen(str);
+    char **words = malloc(sizeof(char *) * (word_count + 1));
 
-    condition(str, words, b, x);
-    return (words);
+    split_into_words(str, words);
+    return words;
 }
