@@ -1,0 +1,46 @@
+/*
+** EPITECH PROJECT, 2024
+** my.h
+** File description:
+** my
+*/
+
+#include <sys/types.h>
+#include <stdlib.h>
+#include <sys/signal.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdarg.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <fcntl.h>
+
+#ifndef MY_H_
+    #define MY_H_
+    #define _POSIX_X_SOURCE 199309L
+
+typedef struct arg {
+    int b;
+    int x;
+    int y;
+} arg_t;
+
+void print_arg(char **arg);
+int my_atoi(const char *str);
+char *my_strcat(char *dest, const char *src);
+void my_put_nbr(int nb);
+char my_putchar(char c);
+int my_strcmp(const char *s1, const char *s2);
+char *my_strdup(char const *src);
+int my_strlen(char const *str);
+void my_strcpy(char *dest, const char *src);
+void nbrstr(int nombre, char *chaine);
+int my_putstr(char const *str);
+void my_strclean(char *src);
+int my_strlen(char const *str);
+char **my_str_to_word_array_synthesis(char const *str);
+
+
+#endif /* !MY_H_ */

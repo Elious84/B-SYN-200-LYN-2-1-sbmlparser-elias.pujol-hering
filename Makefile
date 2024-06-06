@@ -1,0 +1,50 @@
+##
+## EPITECH PROJECT, 2023
+## Makefile
+## File description:
+## Makefile
+##
+
+SRC_LIB	= lib/my/my_strlen.c \
+		lib/my/my_strcpy.c \
+		lib/my/my_putchar.c \
+		lib/my/my_strcat.c \
+		lib/my/my_strclean.c \
+		lib/my/my_strcpy.c \
+		lib/my/my_strcmp.c \
+		lib/my/my_strdup.c \
+		lib/my/nbrstr.c \
+		lib/my/print_arg.c \
+		lib/my/my_putstr.c \
+		lib/my/my_atoi.c \
+		requirement.c
+
+SRC_MYLS	=	main.c
+
+INC_DIR = ./include
+CFLAGS = -Wall -I${INC_DIR}
+OBJ_LIB = ${SRC_LIB:.c=.o}
+OBJ_MYLS = ${SRC_MYLS:.c=.o}
+C_VERSION = -std=c99
+
+NAME = SBMLparser
+NAME2 = libmy.a
+
+all: $(NAME)
+
+$(NAME) : $(OBJ_MYLS) $(NAME2)
+	gcc $(SRC_MYLS) -o $(NAME) -L. -lmy -I./lib/my -g3
+
+$(NAME2): $(OBJ_LIB)
+	gcc -c $(SRC_LIB)
+	ar rc $(NAME2) $(OBJ_LIB)
+
+clean:
+	rm -f ${OBJ_LIB} ${OBJ_MYLS} *.o
+
+fclean:
+	rm -f ${NAME} ${NAME2}
+
+re: fclean $(NAME) clean
+
+.PHONY : all clean fclean re
