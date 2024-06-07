@@ -56,8 +56,7 @@ void error_3(char **tab, const char *word,
 
 void error(arg_t *arg, char **tab, char **av, int pos)
 {
-    int size = strlen(av[pos + 1]);
-    char *word = malloc(sizeof(char) * (size + 13));
+    char *word = malloc(sizeof(char) * 15);
     int pos_tab;
     int tab_compartement_size;
 

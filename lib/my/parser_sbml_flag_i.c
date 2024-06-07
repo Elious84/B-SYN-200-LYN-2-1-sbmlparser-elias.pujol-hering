@@ -99,6 +99,10 @@ int parser_sbml_flag_i(char **tab, arg_t *arg, char **av)
         }
     }
     if (pos == -1 || av[pos + 1] == NULL || av[pos + 1][0] == '-') {
+        if (pos != -1 && av[pos + 1] == NULL) {
+            error(arg, tab, av, pos);
+            return 0;
+        }
         return 84;
     }
     return parser_sbml_flag_i_2(tab, arg, av, pos);
