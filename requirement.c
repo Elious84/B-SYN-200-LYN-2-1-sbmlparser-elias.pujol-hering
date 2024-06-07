@@ -11,6 +11,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int my_strlen(char const *str)
+{
+    if (*str == 0)
+        return 0;
+    return my_strlen(str + 1) + 1;
+}
+
 int charact(char letter)
 {
     if (!((letter >= 48 && letter <= 57)
@@ -26,7 +33,7 @@ static void allocate_word(int *char_index,
     int word_index, char **words, char const *str)
 {
     if (*char_index == 0) {
-        words[word_index] = malloc(sizeof(char) * (strlen(str) + 1));
+        words[word_index] = malloc(sizeof(char) * (my_strlen(str) + 1));
     }
 }
 
@@ -69,7 +76,7 @@ void split_into_words(char const *str, char **words)
 
 char **my_str_to_word_array_synthesis(char const *str)
 {
-    int word_count = strlen(str);
+    int word_count = my_strlen(str);
     char **words = malloc(sizeof(char *) * (word_count + 1));
 
     split_into_words(str, words);

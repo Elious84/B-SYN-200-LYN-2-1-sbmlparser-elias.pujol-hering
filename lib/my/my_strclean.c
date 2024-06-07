@@ -21,6 +21,8 @@ void my_strclean(char *src)
     int i = 0;
     int j = 0;
 
+    while (src[i] == ' ' || src[i] == '\t')
+        i++;
     while (src[i] != '\0') {
         if (src[i] == ' ' || src[i] == '\t') {
             my_strclean2(&inWord, dst, &j);

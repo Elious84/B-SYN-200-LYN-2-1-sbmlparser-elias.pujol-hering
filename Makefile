@@ -16,8 +16,29 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/nbrstr.c \
 		lib/my/print_arg.c \
 		lib/my/my_putstr.c \
+		lib/my/my_atoi.c \
+		lib/my/my_str_to_word_array.c \
+		lib/my/clear_tab.c \
+		lib/my/parser_sbml.c \
 		lib/my/initialize_list.c \
-		lib/my/my_atoi.c
+		lib/my/my_str_to_word_array_sbml.c \
+		lib/my/sort_list.c \
+		lib/my/parser_sbml_flag_i.c \
+		lib/my/compartment.c \
+		lib/my/species.c \
+		lib/my/clear_tab_2.c \
+		lib/my/reaction.c \
+		lib/my/initialize_react.c \
+		lib/my/check.c \
+		lib/my/sort_list_react.c \
+		lib/my/sort_list_prod.c \
+		lib/my/my_initialize_prod.c \
+		lib/my/error.c \
+		lib/my/openfile.c \
+		lib/my/gestion_error.c \
+		lib/my/initialize.c \
+		lib/my/reaction_r.c \
+		lib/my/reaction_p.c \
 
 SRC_MYLS	=	main.c
 

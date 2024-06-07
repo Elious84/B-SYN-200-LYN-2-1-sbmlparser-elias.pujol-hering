@@ -7,51 +7,92 @@
 
 #include "include/my.h"
 #include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
 
-int openfile(int ac, char **av, arg_t *arg)
+int main_3(arg_t *arg, char **av)
 {
-    struct stat status;
-
-    stat(av[1], &status);
-    arg->size = status.st_size;
-    arg->fd = open(av[1], O_RDONLY);
-    arg->buff = (char *)malloc((arg->size + 1) * sizeof(char));
-    read(arg->fd, arg->buff, arg->size);
-    my_strclean(arg->buff);
-    close(arg->fd);
+    arg->flag_e = 0;
+    arg->flag_i = 0;
+    for (int i = 0; av[i] != NULL; i++) {
+        if (av[i][0] == '-' && av[i][1] == 'e')
+            arg->flag_e = 1;
+        if (av[i][0] == '-' && av[i][1] == 'i')
+            arg->flag_i = 1;
+        if (av[i][0] == '-' && (av[i][1] != 'i'
+            && av[i][1] != 'e')
+            && my_strcmp("-json", av[i]) != 0)
+            return 84;
+    }
+    if (arg->flag_i == 1)
+        return parser_sbml_flag_i(arg->tab_first, arg, av);
+    if (arg->flag_e == 1 && arg->flag_i == 0)
+        return 84;
     return 0;
 }
 
-void print_h(int ac, char **av)
+void main_2(arg_t *arg)
 {
-    printf("USAGE\n");
-    printf("    ./SBMLparser SBMLfile [-i ID [-e]] [-json]\n");
-    printf("\n");
-    printf("DESCRIPTION\n");
-    printf("    SBMLfile    SBML file\n");
-    printf("    -i ID       id of the compartment");
-    printf(", reaction or product to be extracted\n");
-    printf("                (ignored if uncorrect)\n");
-    printf("    -e          print the ");
-    printf("equation if a reaction ID is given as argument\n");
-    printf("                (ignored otherwise)\n");
-    printf("    -json       transform the file into a JSON file\n");
+    list_t *head;
+    list_t *temp_2;
+
+    parser_sbml(arg->tab_first, arg);
+    head = NULL;
+    initialize_list(&head, arg);
+    arg->head = head;
+    parser_sbml_2(arg->tab_first, arg);
+    merge_sort(&arg->head);
+    temp_2 = arg->head;
+    while (temp_2 != NULL) {
+        arg->size_tab = 0;
+        printf("%s\n", temp_2->type);
+        for (int i = 0; temp_2->struc[i]; i++)
+            arg->size_tab++;
+        qsort(temp_2->struc, arg->size_tab, sizeof(char *), compare);
+        for (int i = 0; temp_2->struc[i] != NULL; i++)
+            printf("--->%s\n", temp_2->struc[i]);
+        temp_2 = temp_2->next;
+    }
+}
+
+void initialize_arg(int ac, char **av, arg_t *arg)
+{
+    if (gestion_error(ac, av, arg) == 84) {
+        exit(84);
+    }
+    for (int i = 0; arg->tab_first[i] != NULL; i++) {
+        my_strclean(arg->tab_first[i]);
+    }
+    arg->tab_first = clear_tab(arg->tab_first);
+    initialize_tab(arg);
+    initialize_nbr(arg);
+}
+
+int process_arg(int ac, char **av, arg_t *arg)
+{
+    if (ac == 2) {
+        if (av[1][0] == '-' && av[1][1] == 'h') {
+            print_h();
+        } else {
+            main_2(arg);
+        }
+    } else {
+        if (main_3(arg, av) == 84) {
+            return 84;
+        }
+    }
+    free(arg->tab_type);
+    free(arg->tab_nbr);
+    free(arg);
+    return 0;
 }
 
 int main(int ac, char **av)
 {
     arg_t *arg = malloc(sizeof(arg_t));
-    list_t *list = malloc(sizeof(list_t));
 
-    if (ac == 1)
-        return 84;
-    if (ac == 2) {
-        if (av[1][0] == '-' && av[1][1] == 'h') {
-            print_h(ac, av);
-        } else {
-            openfile(ac, av, arg);
-            initialize_bloc(list);
-        }
-    }
-    return 0;
+    initialize_arg(ac, av, arg);
+    return process_arg(ac, av, arg);
 }
