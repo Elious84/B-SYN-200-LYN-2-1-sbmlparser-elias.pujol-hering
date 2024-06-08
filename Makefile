@@ -48,6 +48,7 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/sort_list_r.c \
 		lib/my/sort_list_s.c \
 		lib/my/display_species_json.c \
+		lib/my/reaction_json.c \
 
 SRC_MYLS	=	main.c
 

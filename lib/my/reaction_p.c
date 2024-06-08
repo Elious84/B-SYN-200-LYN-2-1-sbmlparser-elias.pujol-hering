@@ -6,6 +6,7 @@
 */
 
 #include "../../include/my.h"
+#include <stdio.h>
 
 void reaction_p_3(listprod_t *product)
 {
@@ -31,7 +32,9 @@ void reaction_p_2(arg_t *arg)
         reaction_p_3(temp);
         temp = temp->next;
     }
-    merge_sort_prod(&arg->head_P);
+    if (arg->flag_i == 0) {
+        merge_sort_prod(&arg->head_P);
+    }
 }
 
 void reaction_p_6(char **tab, int *pos_R, int *pos_R_2, int *size_R)

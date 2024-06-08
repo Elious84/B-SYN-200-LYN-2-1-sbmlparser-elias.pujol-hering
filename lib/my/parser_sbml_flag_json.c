@@ -29,7 +29,7 @@ static int handle_species_json(arg_t *arg,
 static int handle_reaction_json(arg_t *arg,
     char **tab, char **av, int pos)
 {
-    reaction(arg, tab, av, pos);
+    reaction_json(arg, tab, av, pos);
     return 0;
 }
 

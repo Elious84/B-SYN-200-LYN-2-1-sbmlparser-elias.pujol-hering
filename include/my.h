@@ -89,6 +89,10 @@ typedef struct arg {
     char *find_word;
 } arg_t;
 
+void reaction_json(arg_t *arg,
+    char **tab, char **av, int pos);
+void reaction_p_6(char **tab, int *pos_R, int *pos_R_2, int *size_R);
+char **reaction_p_4(char **tab, int *size_R);
 void display_species_json(arg_t *arg);
 void merge_sort_c(list_comp_t **head);
 void merge_sort_r(list_react_t **head);

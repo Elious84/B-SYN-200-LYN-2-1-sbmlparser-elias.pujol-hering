@@ -72,7 +72,9 @@ void reaction_r_6(arg_t *arg)
         reaction_r_7(temp, tab);
         temp = temp->next;
     }
-    merge_sort_react(&arg->head_react);
+    if (arg->flag_i == 0) {
+        merge_sort_react(&arg->head_react);
+    }
 }
 
 void reaction_r(arg_t *arg, char **tab, char **av, int pos)
