@@ -96,7 +96,6 @@ void initialize_arg(int ac, char **av, arg_t *arg)
 int process_arg(int ac, char **av, arg_t *arg)
 {
     if (ac == 2) {
-        printf("hdhhdd");
         if (av[1][0] == '-' && av[1][1] == 'h') {
             print_h();
             return 0;
