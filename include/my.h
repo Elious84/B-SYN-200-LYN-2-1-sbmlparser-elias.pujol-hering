@@ -61,6 +61,18 @@ typedef struct listreact {
     struct listreact *next;
 } listreact_t;
 
+typedef struct innernode_t {
+    char *type;
+    char *result;
+    struct innernode_t *next;
+} innernode_t;
+
+typedef struct InnerList {
+    innernode_t *head;
+    char *contenue;
+    struct InnerList *next;
+} innerlist_t;
+
 typedef struct arg {
     int fd;
     int size;
@@ -73,6 +85,8 @@ typedef struct arg {
     int pos;
     list_t *head;
     list_react_t *head_R;
+    innerlist_t *head_list;
+    innernode_t *head_list_extra;
     listreact_t *head_react;
     list_spiece_t *head_S;
     listprod_t *head_P;
@@ -87,8 +101,16 @@ typedef struct arg {
     int reversible;
     char *lol;
     char *find_word;
+    char *find_word_2;
 } arg_t;
 
+void merge_sort_c_2(innernode_t **head);
+void initialize_list_species(innernode_t **head,
+    arg_t *arg, char **tab, int nbr);
+void my_initialize_list(innerlist_t **head,
+    arg_t *arg, char **tab, int nbr);
+void compartment_json(arg_t *arg,
+    char **tab, char **av, int pos);
 void reaction_json(arg_t *arg,
     char **tab, char **av, int pos);
 void reaction_p_6(char **tab, int *pos_R, int *pos_R_2, int *size_R);

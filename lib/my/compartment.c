@@ -10,7 +10,7 @@
 
 static void build_word(char *word, const char *av_item)
 {
-    strcpy(word, "compartment=\"");
+    strcpy(word, "species compartment=\"");
     strcat(word, av_item);
 }
 

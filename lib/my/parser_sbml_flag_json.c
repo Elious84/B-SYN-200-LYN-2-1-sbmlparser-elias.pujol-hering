@@ -13,7 +13,7 @@ static int handle_compartment_json(arg_t *arg,
 {
     if (arg->flag_e == 1)
         return 84;
-    compartment(arg, tab, av, pos);
+    compartment_json(arg, tab, av, pos);
     return 0;
 }
 

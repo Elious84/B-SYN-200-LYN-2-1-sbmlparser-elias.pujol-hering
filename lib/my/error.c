@@ -56,11 +56,11 @@ void error_3(char **tab, const char *word,
 
 void error(arg_t *arg, char **tab, char **av, int pos)
 {
-    char *word = malloc(sizeof(char) * 15);
+    char *word = malloc(sizeof(char) * 30);
     int pos_tab;
     int tab_compartement_size;
 
-    strcpy(word, "compartment=\"");
+    strcpy(word, "species compartment=\"");
     tab_compartement_size = error_2(tab, word);
     arg->tab_compartement = malloc(sizeof(char *)
         * (tab_compartement_size + 1));
