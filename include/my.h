@@ -104,6 +104,8 @@ typedef struct arg {
     char *find_word_2;
 } arg_t;
 
+void initialize_prod(listprod_t **head,
+    arg_t *arg, char **tab, int nbr);
 void merge_sort_c_2(innernode_t **head);
 void initialize_list_species(innernode_t **head,
     arg_t *arg, char **tab, int nbr);

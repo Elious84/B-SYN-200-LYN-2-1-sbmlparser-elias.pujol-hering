@@ -33,7 +33,6 @@ void reaction_p_2(arg_t *arg)
         temp = temp->next;
     }
     merge_sort_prod(&arg->head_P);
-
 }
 
 void reaction_p_6(char **tab, int *pos_R, int *pos_R_2, int *size_R)
