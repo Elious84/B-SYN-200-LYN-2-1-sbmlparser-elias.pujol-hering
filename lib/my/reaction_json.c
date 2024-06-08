@@ -33,7 +33,7 @@ void reaction_3_json(arg_t *arg, char **av, int pos)
     printf("\"listOfProducts\": [\n");
     while (temp_2 != NULL) {
         printf("    {\n");
-        printf("       \"species\": \"%s\"\n", temp_2->type);
+        printf("       \"species\": \"%s\",\n", temp_2->type);
         printf("       \"stoichiometry\": \"%s\"\n", temp_2->stoichiometry);
         if (temp_2->next == NULL)
             printf("    }\n");
