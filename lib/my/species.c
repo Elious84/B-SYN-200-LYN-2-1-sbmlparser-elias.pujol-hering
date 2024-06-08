@@ -54,7 +54,7 @@ void species_5(arg_t *arg,
     const char *species)
 {
     printf("List of reactions consuming");
-    printf(" species%s (quantities)\n", species);
+    printf(" species %s (quantities)\n", species);
     for (int i = 0; arg->tab_compartement[i]
         != NULL; i = i + 2) {
         printf("->%s (%s)\n",

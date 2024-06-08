@@ -63,7 +63,7 @@ void reaction_r_7(listreact_t *react, char **tab)
 
 void reaction_r_6(arg_t *arg)
 {
-    listreact_t *temp = arg->head_R;
+    listreact_t *temp = arg->head_react;
     char **tab;
 
     while (temp != NULL) {
@@ -72,7 +72,7 @@ void reaction_r_6(arg_t *arg)
         reaction_r_7(temp, tab);
         temp = temp->next;
     }
-    merge_sort_react(&arg->head_R);
+    merge_sort_react(&arg->head_react);
 }
 
 void reaction_r(arg_t *arg, char **tab, char **av, int pos)
@@ -81,7 +81,7 @@ void reaction_r(arg_t *arg, char **tab, char **av, int pos)
     int size_R = reaction_r_3(tab, pos_R);
     char **tab_R = reaction_r_4(tab, pos_R, size_R);
 
-    reaction_r_5(&arg->head_R, arg, tab_R, size_R);
+    reaction_r_5(&arg->head_react, arg, tab_R, size_R);
     reaction_r_6(arg);
     free(tab_R);
 }

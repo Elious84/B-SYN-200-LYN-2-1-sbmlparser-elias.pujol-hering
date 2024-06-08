@@ -36,6 +36,24 @@ typedef struct listprod {
     struct listprod *next;
 } listprod_t;
 
+typedef struct list_comp {
+    char *contenue;
+    char *type;
+    struct list_comp *next;
+} list_comp_t;
+
+typedef struct list_spiece {
+    char *contenue;
+    char *type;
+    struct list_spiece *next;
+} list_spiece_t;
+
+typedef struct list_react {
+    char *contenue;
+    char *type;
+    struct list_react *next;
+} list_react_t;
+
 typedef struct listreact {
     char *contenue;
     char *stoichiometry;
@@ -54,18 +72,37 @@ typedef struct arg {
     int size_list;
     int pos;
     list_t *head;
-    listreact_t *head_R;
+    list_react_t *head_R;
+    listreact_t *head_react;
+    list_spiece_t *head_S;
     listprod_t *head_P;
+    list_comp_t *head_C;
     int flag_e;
     char **tab_compartement;
     int flag_i;
+    int flag_json;
     char **tab;
     int verif;
     char **tab_first;
     int reversible;
     char *lol;
+    char *find_word;
 } arg_t;
 
+void display_species_json(arg_t *arg);
+void merge_sort_c(list_comp_t **head);
+void merge_sort_r(list_react_t **head);
+void merge_sort_s(list_spiece_t **head);
+void initialize_react_json(list_react_t
+    **head, arg_t *arg, char **tab, int nbr);
+void initialize_spiece(list_spiece_t **head,
+    arg_t *arg, char **tab, int nbr);
+void initialize_compo(list_comp_t **head,
+    arg_t *arg, char **tab, int nbr);
+void species_json(arg_t *arg,
+    char **tab, char **av, int pos);
+int parser_sbml_flag_json(char **tab,
+    arg_t *arg, char **av);
 void reaction_p(arg_t *arg,
     char **tab, char **av, int pos);
 void reaction_r(arg_t *arg,

@@ -12,10 +12,26 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+static int main_4(arg_t *arg, char **av)
+{
+    if (arg->flag_i == 1 && arg->flag_json != 1)
+        return parser_sbml_flag_i(arg->tab_first, arg, av);
+    if (arg->flag_e == 1 && arg->flag_i == 0)
+        return 84;
+    if (arg->flag_e == 1 && arg->flag_json == 1)
+        return 84;
+    if (arg->flag_i == 0 && arg->flag_json == 1)
+        return 84;
+    if (arg->flag_i == 1 && arg->flag_json == 1)
+        return parser_sbml_flag_json(arg->tab_first, arg, av);
+    return 0;
+}
+
 int main_3(arg_t *arg, char **av)
 {
     arg->flag_e = 0;
     arg->flag_i = 0;
+    arg->flag_json = 0;
     for (int i = 0; av[i] != NULL; i++) {
         if (av[i][0] == '-' && av[i][1] == 'e')
             arg->flag_e = 1;
@@ -25,11 +41,12 @@ int main_3(arg_t *arg, char **av)
             && av[i][1] != 'e')
             && my_strcmp("-json", av[i]) != 0)
             return 84;
+        if (my_strcmp(av[i], "-json") == 0)
+            arg->flag_json = 1;
     }
-    if (arg->flag_i == 1)
-        return parser_sbml_flag_i(arg->tab_first, arg, av);
-    if (arg->flag_e == 1 && arg->flag_i == 0)
+    if (main_4(arg, av) == 84) {
         return 84;
+    }
     return 0;
 }
 

@@ -14,7 +14,7 @@ void reaction_2(arg_t *arg, char **av, int pos)
 
     printf("List of reactants of reaction %s\n"
         , av[pos + 1]);
-    temp = arg->head_R;
+    temp = arg->head_react;
     while (temp != NULL) {
         printf("->%s\n", temp->type);
         temp = temp->next;
@@ -48,7 +48,7 @@ void reaction_4_2(listprod_t *head_P)
 
 void reaction_4(arg_t *arg)
 {
-    listreact_t *temp = arg->head_R;
+    listreact_t *temp = arg->head_react;
 
     while (temp != NULL) {
         printf("%s %s", temp->stoichiometry, temp->type);

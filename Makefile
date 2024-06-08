@@ -39,6 +39,15 @@ SRC_LIB	= lib/my/my_strlen.c \
 		lib/my/initialize.c \
 		lib/my/reaction_r.c \
 		lib/my/reaction_p.c \
+		lib/my/parser_sbml_flag_json.c \
+		lib/my/species_json.c \
+		lib/my/my_initialize_compo.c \
+		lib/my/my_initialize_spiece.c \
+		lib/my/my_initialize_react.c \
+		lib/my/sort_list_c.c \
+		lib/my/sort_list_r.c \
+		lib/my/sort_list_s.c \
+		lib/my/display_species_json.c \
 
 SRC_MYLS	=	main.c
 
